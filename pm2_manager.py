@@ -39,9 +39,8 @@ def safe_pm2_start(app_name, start_command, cwd, port):
 
     env = os.environ.copy()
     env["PORT"] = str(port)
-    cmd_list = start_command.split()
     
-    subprocess.run(["pm2", "start", *cmd_list, "--name", app_name, "--update-env"], cwd=cwd, env=env, check=True)
+    subprocess.run(["pm2", "start", start_command, "--name", app_name, "--update-env"], cwd=cwd, env=env, check=True)
     subprocess.run(["pm2", "save"], check=True)
 
 def pm2_delete(app_name):
